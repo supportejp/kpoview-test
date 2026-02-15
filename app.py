@@ -158,7 +158,7 @@ df_model = df_model.merge(
 )
 
 # ==================================================
-# LIMPIEZA
+# LIMPIEZA Y NORMALIZACION
 # ==================================================
 df_model["fecha"] = pd.to_datetime(df_model["fecha"], errors="coerce").dt.normalize()
 df_model["nota_total"] = pd.to_numeric(df_model["nota_total"], errors="coerce")
@@ -168,7 +168,7 @@ df_model["nombre_completo"] = df_model["nombre_completo"].astype(str).str.strip(
 df_model["nombre_completo_evaluador"] = df_model["nombre_completo_evaluador"].astype(str).str.strip()
 
 # ==================================================
-# SIDEBAR PROFESIONAL
+# SIDEBAR
 # ==================================================
 with st.sidebar:
 
@@ -221,8 +221,8 @@ with st.sidebar:
         usuario_seleccionado = lista_usuarios
 
     # Fechas
-    # ==================================================
-# FECHAS (por defecto mes en curso)
+# ==================================================
+# FECHAS (POR DEFECTO MES EN CURSO)
 # ==================================================
 
 min_date = df_model["fecha"].min().date()
@@ -266,8 +266,6 @@ f"""
 unsafe_allow_html=True
 )
 
-
-
 # ==================================================
 # DF FILTRADO GLOBAL
 # ==================================================
@@ -309,7 +307,7 @@ def render_filter_chips():
         st.markdown("</div>", unsafe_allow_html=True)
 
 # ==================================================
-# PÁGINAS
+# PÁGINAS / INICIO DE PAGINAS
 # ==================================================
 
 # ================================
@@ -321,7 +319,7 @@ if pagina == "Resumen Ejecutivo":
     render_filter_chips()
 
     # ==================================================
-    # KPI CALCULOS (SIN CAMBIOS)
+    # KPI CALCULOS 
     # ==================================================
     total_evaluaciones = len(df_filtrado)
 
@@ -337,7 +335,7 @@ if pagina == "Resumen Ejecutivo":
         pct_bajo_90 = 0
 
     # ==================================================
-    # VARIACIONES VS MES ANTERIOR (SIN CAMBIOS)
+    # VARIACIONES VS MES ANTERIOR
     # ==================================================
     fecha_ref = pd.to_datetime(fecha_fin)
 
@@ -550,7 +548,7 @@ if pagina == "Resumen Ejecutivo":
     })
 
     # ------------------------------
-    # FORMATO CONDICIONAL RESTAURADO
+    # FORMATO CONDICIONAL TABLA
     # ------------------------------
 
     def color_nota(val):
@@ -946,7 +944,7 @@ elif pagina == "Inteligencia Predictiva":
             df_w0 = df_pred.copy()
 
         # ==================================================
-        # MODELO DE RIESGO (ORIGINAL, SIN CAMBIOS)
+        # MODELO DE RIESGO
         # ==================================================
         g0 = (
             df_w0.groupby("nombre_completo", as_index=False)
@@ -1032,7 +1030,7 @@ elif pagina == "Inteligencia Predictiva":
         topN = st.slider("Top ejecutivos a mostrar", 5, 30, 10)
 
         # ==================================================
-        # RANKING + MATRIZ ALINEADOS
+        # RANKING + MATRIZ
         # ==================================================
         col_title2, col_help2 = st.columns([0.94, 0.06])
         with col_title2:
@@ -1269,7 +1267,7 @@ elif pagina == "Capa Ejecutiva":
     ).reindex(base["nombre_completo"]).fillna(0).values
 
     # =============================
-    # RISK
+    # RIESGO
     # =============================
     risk_local = (
         df_exec.groupby(["dni_ejecutivo", "nombre_completo"], as_index=False)
@@ -1434,7 +1432,7 @@ elif pagina == "Capa Ejecutiva":
     st.plotly_chart(fig_epi, use_container_width=True)
 
 # ================================
-# GESTIÓN ESTRATEGICA (FASE 3 - B)
+# GESTIÓN ESTRATEGICA
 # ================================
 elif pagina == "Gestión Estratégica":
 
@@ -1442,7 +1440,7 @@ elif pagina == "Gestión Estratégica":
     render_filter_chips()
 
     # ==================================================
-    # Helper: init session_state (Metas + Pesos)
+    # CONFIGURACION DE PARAMETROS MEDIBLES
     # ==================================================
     def init_okrs_session_state():
         defaults = {
@@ -1464,7 +1462,7 @@ elif pagina == "Gestión Estratégica":
     init_okrs_session_state()
 
     # ==================================================
-    # Base
+    # BASE
     # ==================================================
     df_exec = df_filtrado.copy()
 
@@ -1477,7 +1475,7 @@ elif pagina == "Gestión Estratégica":
     df_exec["error_critico"] = pd.to_numeric(df_exec["error_critico"], errors="coerce").fillna(0)
 
     # ==================================================
-    # CONFIGURACIÓN OKR (Metas + Pesos)
+    # CONFIGURACIÓN OKR
     # ==================================================
     col_title_cfg, col_help_cfg = st.columns([0.94, 0.06])
     with col_title_cfg:
@@ -1562,7 +1560,7 @@ elif pagina == "Gestión Estratégica":
     base["error_pct"] = (base["errores"] / base["evaluaciones"]).fillna(0) * 100
 
     # ==================================================
-    # 2) TENDENCIA (misma lógica de Capa Ejecutiva)
+    # 2) TENDENCIA
     # ==================================================
     fecha_ref = pd.to_datetime(fecha_fin)
 
@@ -1581,7 +1579,7 @@ elif pagina == "Gestión Estratégica":
     ).reindex(base["nombre_completo"]).fillna(0).values
 
     # ==================================================
-    # 3) RISK (simple, misma lógica que ocupaste)
+    # 3) RIESGO 
     # ==================================================
     risk_local = (
         df_exec.groupby(["dni_ejecutivo", "nombre_completo"], as_index=False)
@@ -1638,7 +1636,7 @@ elif pagina == "Gestión Estratégica":
     base["impacto_norm"] = normalize(base["impacto_real"])
 
     # ==================================================
-    # 5) EPI (misma fórmula que estás usando)
+    # 5) EPI 
     # ==================================================
     base["EPI"] = (
         base["nota_promedio"] * 0.4 +
@@ -1852,7 +1850,8 @@ elif pagina == "Gestión Estratégica":
 
             st.caption(
                 "El cumplimiento ponderado se calcula como suma de pesos de dimensiones cumplidas (solo si los pesos suman 100)."
-            )# ==================================================
+            )
+# ==================================================
 # SCORECARD EJECUTIVO
 # ==================================================
 elif pagina == "Scorecard Ejecutivo":
