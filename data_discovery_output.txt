@@ -1,0 +1,240 @@
+DATA DISCOVERY - 2026-02-12 14:51:47.835713
+============================================================
+
+TABLAS EN BASE DE DATOS:
+----------------------------------------
+atributo
+auditlog
+categorias_pauta
+ejecutivo
+errorcritico
+evaluacion
+evaluacionresumen
+evidencias
+gestion
+grupo_ejecutivos
+pauta
+respuesta
+sequelizemeta
+subatributo
+usuarios
+
+
+============================================================
+ESTRUCTURA TABLA: atributo
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_atributo               int(11)              NO    PRI   None       auto_increment
+id_pauta                  int(11)              NO    MUL   None                 
+nombre_atributo           varchar(255)         NO          None                 
+orden                     int(11)              NO          None                 
+
+
+============================================================
+ESTRUCTURA TABLA: auditlog
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_audit                  int(11)              NO    PRI   None       auto_increment
+tabla                     varchar(50)          NO    MUL   None                 
+id_registro               int(11)              NO          None                 
+operacion                 enum('INSERT','UPDATE','DELETE') NO    MUL   None                 
+valores_anteriores        longtext             YES         None                 
+valores_nuevos            longtext             YES         None                 
+campos_modificados        longtext             YES         None                 
+id_usuario                int(11)              NO    MUL   None                 
+nombre_usuario            varchar(200)         YES         None                 
+rol_usuario               varchar(50)          YES         None                 
+fecha_cambio              datetime             NO    MUL   None                 
+ip_origen                 varchar(45)          YES         None                 
+user_agent                varchar(500)         YES         None                 
+motivo_cambio             text                 YES         None                 
+endpoint                  varchar(255)         YES         None                 
+metodo_http               enum('GET','POST','PUT','PATCH','DELETE') YES         None                 
+contexto_adicional        longtext             YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: categorias_pauta
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id                        int(11)              NO    PRI   None       auto_increment
+nombre_categoria          varchar(100)         NO    UNI   None                 
+descripcion               text                 YES         None                 
+fecha_creacion            datetime             NO          None                 
+fecha_actualizacion       datetime             NO          None                 
+
+
+============================================================
+ESTRUCTURA TABLA: ejecutivo
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_ejecutivo              int(11)              NO    PRI   None       auto_increment
+nombre                    varchar(255)         NO          None                 
+apellido_materno          varchar(255)         NO          None                 
+apellido_paterno          varchar(255)         NO          None                 
+dni                       varchar(255)         NO          None                 
+estado                    tinyint(1)           NO          1                    
+correo_electronico        varchar(255)         NO          None                 
+id_grupo                  int(11)              NO    MUL   None                 
+
+
+============================================================
+ESTRUCTURA TABLA: errorcritico
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_error_critico          int(11)              NO    PRI   None       auto_increment
+id_pauta                  int(11)              NO    MUL   None                 
+codigo                    varchar(255)         NO    UNI   None                 
+descripcion               text                 NO          None                 
+impacto                   varchar(255)         NO          None                 
+activo                    tinyint(1)           YES         1                    
+fecha_creacion            datetime             YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: evaluacion
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_evaluacion             int(11)              NO    PRI   None       auto_increment
+id_evaluacion_resumen     int(11)              NO    MUL   None                 
+id_subatributo            int(11)              NO    MUL   None                 
+puntaje_obtenido          float                NO          None                 
+observaciones             text                 YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: evaluacionresumen
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_evaluacion_resumen     int(11)              NO    PRI   None       auto_increment
+dni_ejecutivo             varchar(255)         NO          None                 
+fecha                     datetime             YES         None                 
+enlace_grabacion          varchar(1000)        NO          None                 
+error_critico             tinyint(1)           NO          None                 
+descripcion_error_critico varchar(255)         YES         None                 
+nota_total                float                YES         None                 
+id_pauta                  int(11)              NO    MUL   None                 
+orden_flete               int(11)              YES         None                 
+id_gestion                int(11)              YES         None                 
+ticket                    varchar(20)          YES         None                 
+observaciones             varchar(600)         YES         None                 
+fecha_desde               date                 YES         None                 
+fecha_hasta               date                 YES         None                 
+estado                    varchar(50)          YES         Pendiente            
+id_evaluador              int(11)              NO          None                 
+
+
+============================================================
+ESTRUCTURA TABLA: evidencias
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+IDChat                    varchar(255)         NO    PRI   None                 
+IDMensaje                 varchar(255)         NO    PRI   None                 
+Campaña                   varchar(255)         YES         None                 
+FechaHora                 datetime             YES         None                 
+IDContacto                varchar(255)         YES         None                 
+Ident                     varchar(255)         YES         None                 
+Remitente                 varchar(255)         YES         None                 
+TipoEstado                varchar(255)         YES         None                 
+Canal                     varchar(255)         YES         None                 
+Mensaje                   text                 YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: gestion
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id                        int(11)              NO    PRI   None       auto_increment
+categoria_pauta_id        int(11)              NO    MUL   None                 
+descripcion               varchar(255)         NO          None                 
+nombre_gestion            varchar(255)         NO          None                 
+
+
+============================================================
+ESTRUCTURA TABLA: grupo_ejecutivos
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id                        int(11)              NO    PRI   None       auto_increment
+nombre                    varchar(100)         NO          None                 
+descripcion               text                 YES         None                 
+fecha_creacion            datetime             NO          None                 
+activo                    tinyint(1)           NO          1                    
+
+
+============================================================
+ESTRUCTURA TABLA: pauta
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_pauta                  int(11)              NO    PRI   None       auto_increment
+nombre                    varchar(255)         NO          None                 
+fecha_creacion            datetime             YES         None                 
+descripcion               text                 YES         None                 
+categoria_id              int(11)              YES   MUL   None                 
+
+
+============================================================
+ESTRUCTURA TABLA: respuesta
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_respuesta              int(11)              NO    PRI   None       auto_increment
+id_evaluacion             int(11)              NO          None                 
+id_subatributo            int(11)              NO    MUL   None                 
+respuesta                 varchar(255)         YES         None                 
+porcentaje_obtenido       float                YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: sequelizemeta
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+name                      varchar(255)         NO    PRI   None                 
+
+
+============================================================
+ESTRUCTURA TABLA: subatributo
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_subatributo            int(11)              NO    PRI   None       auto_increment
+id_atributo               int(11)              NO    MUL   None                 
+nombre_subatributo        varchar(255)         NO          None                 
+descripcion               text                 YES         None                 
+explicativo               text                 YES         None                 
+porcentaje_evaluacion     float                YES         None                 
+tipo_respuesta            varchar(255)         YES         None                 
+respuesta_esperada        varchar(255)         YES         None                 
+orden                     int(11)              YES         None                 
+
+
+============================================================
+ESTRUCTURA TABLA: usuarios
+============================================================
+Field                     Type                 Null  Key   Default    Extra     
+------------------------------------------------------------------------------------------
+id_usuario                int(11)              NO    PRI   None       auto_increment
+usuario                   varchar(50)          NO          None                 
+password                  varchar(255)         NO          None                 
+fechaCreacionUsuario      datetime             NO          None                 
+estado                    tinyint(1)           NO          1                    
+nombre                    varchar(50)          NO          None                 
+apellidoPaterno           varchar(50)          NO          None                 
+apellidoMaterno           varchar(50)          NO          None                 
+email                     varchar(100)         NO          None                 
+rol                       enum('Administrador','Evaluador','Lector','Cliente') NO          Lector               
+resetPasswordToken        varchar(255)         YES         None                 
+resetPasswordExpires      datetime             YES         None                 
+
+
